@@ -1,0 +1,110 @@
+{
+    "info": {
+        "_postman_id": "c9c3e988-51f7-410d-8883-928642398451",
+        "name": "Distributed Chat System (PDC Lab)",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Send Text Message",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"text\": \"Hello World\",\n    \"userId\": \"user123\",\n    \"targetLanguage\": \"es\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/api/text",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        "api",
+                        "text"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Send Audio Message",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "audio",
+                            "type": "file",
+                            "src": []
+                        },
+                        {
+                            "key": "userId",
+                            "value": "user123",
+                            "type": "text"
+                        },
+                        {
+                            "key": "targetLanguage",
+                            "value": "fr",
+                            "type": "text"
+                        }
+                    ]
+                },
+                "url": {
+                    "raw": "http://localhost:3000/api/audio",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        "api",
+                        "audio"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Set User Language",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"userId\": \"user123\",\n    \"language\": \"de\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/api/user/language",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        "api",
+                        "user",
+                        "language"
+                    ]
+                }
+            },
+            "response": []
+        }
+    ]
+}

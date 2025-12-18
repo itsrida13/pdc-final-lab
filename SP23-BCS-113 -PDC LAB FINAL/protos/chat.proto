@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package chat;
+
+service TranslationService {
+  rpc TranslateText (TextRequest) returns (TextResponse);
+}
+
+service AudioService {
+  rpc ProcessAudio (AudioRequest) returns (AudioResponse);
+}
+
+message TextRequest {
+  string text = 1;
+  string target_language = 2;
+  string user_id = 3;
+}
+
+message TextResponse {
+  string translated_text = 1;
+  string original_text = 2;
+  string detected_language = 3; 
+}
+
+message AudioRequest {
+  bytes audio_data = 1;
+  string target_language = 2;
+  string user_id = 3;
+}
+
+message AudioResponse {
+  bytes audio_data = 1;
+  string processing_info = 2;
+}
